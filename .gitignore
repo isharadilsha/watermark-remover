@@ -1,0 +1,22 @@
+# .gitignore - Files to NOT upload to GitHub
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.env
+
+# Local SQLite database (Render will create its own fresh one)
+users.db
+
+# Node.js
+node_modules/
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

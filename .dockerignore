@@ -1,0 +1,26 @@
+# Ignore Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore the local SQLite database (Render will create its own)
+users.db
+
+# Ignore local environment files
+.env
+*.env
+
+# Ignore node_modules (only need the built dist/ folder)
+node_modules/
+
+# Ignore source files (we only need the built dist/ for production)
+src/
+
+# Ignore git and editor files
+.git/
+.gitignore
+.vscode/
+
+# Ignore local dev files
+*.log
