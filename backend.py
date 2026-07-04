@@ -70,19 +70,10 @@ def token_required(f):
         
         token = auth_header.split(" ")[1]
         try:
-            # Skip verification if Client ID is not set (for testing without full setup)
-            if GOOGLE_CLIENT_ID == "YOUR_GOOGLE_CLIENT_ID":
-                # Mock a user for demo purposes if no real Client ID is provided
-                email = "demo@example.com"
-                user = User.query.filter_by(email=email).first()
-                if not user:
-                    user = User(id="demo123", email=email, name="Demo User")
-                    db.session.add(user)
-                    db.session.commit()
-            else:
-                idinfo = id_token.verify_oauth2_token(token, google_requests.Request(), GOOGLE_CLIENT_ID)
-                email = idinfo['email']
-                user = User.query.filter_by(email=email).first()
+            idinfo = id_token.verify_oauth2_token(token, google_requests.Request(), GOOGLE_CLIENT_ID)
+            email = idinfo['email']
+            user = User.query.filter_by(email=email).first()
+
                 
             if not user:
                 return jsonify({"error": "User not found in database"}), 404
@@ -362,18 +353,12 @@ def login():
         return jsonify({"error": "No token provided"}), 400
         
     try:
-        # For testing, bypass verification if Client ID isn't set
-        if GOOGLE_CLIENT_ID == "YOUR_GOOGLE_CLIENT_ID":
-            userid = "demo123"
-            email = "demo@example.com"
-            name = "Demo User"
-            picture = ""
-        else:
-            idinfo = id_token.verify_oauth2_token(token, google_requests.Request(), GOOGLE_CLIENT_ID)
-            userid = idinfo['sub']
-            email = idinfo['email']
-            name = idinfo.get('name')
-            picture = idinfo.get('picture')
+        idinfo = id_token.verify_oauth2_token(token, google_requests.Request(), GOOGLE_CLIENT_ID)
+        userid = idinfo['sub']
+        email = idinfo['email']
+        name = idinfo.get('name')
+        picture = idinfo.get('picture')
+
             
         user = User.query.filter_by(email=email).first()
         if not user:

@@ -28,32 +28,45 @@ export default function Auth({ onLoginSuccess }) {
     }
   };
 
-  const handleDemoLogin = async () => {
-    // Send a fake token. Backend will bypass if GOOGLE_CLIENT_ID == "YOUR_GOOGLE_CLIENT_ID"
-    handleSuccess({ credential: "DEMO_TOKEN" });
-  };
+
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh', backgroundColor: '#0f0f13' }}>
-      <div className="glass-panel" style={{ padding: '40px', textAlign: 'center', maxWidth: '400px' }}>
-        <h2 style={{ color: '#fff', marginBottom: '10px' }}>{t('auth.welcome')}</h2>
-        <p style={{ color: '#aaa', marginBottom: '30px' }}>{t('auth.subtitle')}</p>
+    <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh', backgroundColor: '#06070d', overflow: 'hidden' }}>
+      
+      {/* Background glowing orbs */}
+      <div className="auth-bg-orb-1"></div>
+      <div className="auth-bg-orb-2"></div>
+      
+      <div className="glowing-auth-panel" style={{ padding: '50px 40px', textAlign: 'center', maxWidth: '420px', width: '90%' }}>
         
-        <GoogleOAuthProvider clientId={clientId}>
-          <GoogleLogin
-            onSuccess={handleSuccess}
-            onError={() => {
-              console.log('Login Failed');
-            }}
-            useOneTap
-            theme="filled_black"
-          />
-        </GoogleOAuthProvider>
+        {/* App Logo/Icon */}
+        <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '60px', height: '60px', borderRadius: '16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', marginBottom: '24px' }}>
+          <img src="/icons.svg" alt="Logo" style={{ width: '32px', height: '32px', filter: 'drop-shadow(0 0 8px rgba(0,242,254,0.5))' }} />
+        </div>
 
-        <div style={{ marginTop: '20px', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '20px' }}>
-          <button className="btn btn-outline" onClick={handleDemoLogin} style={{ width: '100%' }}>
-            {t('auth.demo_login')}
-          </button>
+        <h2 style={{ color: '#fff', fontSize: '2rem', fontWeight: '700', marginBottom: '12px', letterSpacing: '-0.5px' }}>
+          {t('auth.welcome')}
+        </h2>
+        <p style={{ color: '#8892b0', fontSize: '1.05rem', marginBottom: '40px', lineHeight: '1.5' }}>
+          {t('auth.subtitle')}
+        </p>
+        
+        <div style={{ display: 'flex', justifyContent: 'center', background: 'rgba(255,255,255,0.02)', padding: '20px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
+          <GoogleOAuthProvider clientId={clientId}>
+            <GoogleLogin
+              onSuccess={handleSuccess}
+              onError={() => {
+                console.log('Login Failed');
+              }}
+              useOneTap
+              theme="filled_black"
+              shape="pill"
+            />
+          </GoogleOAuthProvider>
+        </div>
+        
+        <div style={{ marginTop: '30px', fontSize: '0.85rem', color: '#666' }}>
+          By signing in, you agree to our Terms of Service.
         </div>
       </div>
     </div>
